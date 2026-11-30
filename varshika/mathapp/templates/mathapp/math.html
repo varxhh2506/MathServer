@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <title>mathserver</title>
+    </head>
+    <body>
+        <h1>Varshika T(26019047)</h1>
+        <h3>ChurnRate</h3>
+        <form method="POST">
+        {%csrf_token%}
+            <label>InitialCustomers</label>
+            <input type="number" name="lost" value="{{l}}"><br></br>
+            <label>CustomersLost</label>
+            <input type="number" name="initial" value="{{i}}"><br></br>
+            <input type="submit" value="calculate"><br></br>
+            <label>Churnrate</label>
+            <input type="number" name="Churnrate" value="{{Churnrate}}"><br></br>
+         </form>
+    </body>
+</html>

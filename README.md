@@ -45,57 +45,43 @@ Publish the website in Localhost.
 ```
 math.html
 <html>
-<head>
-    <title>Math Server</title>
-</head>
-<body>
-
-    <form method="POST">
-        {% csrf_token %}
-
-        <label>Customers Lost:</label>
-        <input type="number" name="lost" value="{{l}}" min="0" required>
-        <br><br>
-
-        <label>Initial Customers:</label>
-        <input type="number" name="initial" value="{{i}}" min="0" required>
-        <br><br>
-
-        <input type="submit" value="Calculate">
-        <br><br>
-
-        <label>Churn Rate:</label>
-        <input type="number" value="{{churnrate}}" readonly>
-        <br><br>
-
-    </form>
-
-</body>
+    <head>
+        <title>mathserver</title>
+    </head>
+    <body>
+        <h1>Varshika T(26019047)</h1>
+        <h3>ChurnRate</h3>
+        <form method="POST">
+        {%csrf_token%}
+            <label>InitialCustomers</label>
+            <input type="number" name="lost" value="{{l}}"><br></br>
+            <label>CustomersLost</label>
+            <input type="number" name="initial" value="{{i}}"><br></br>
+            <input type="submit" value="calculate"><br></br>
+            <label>Churnrate</label>
+            <input type="number" name="Churnrate" value="{{Churnrate}}"><br></br>
+         </form>
+    </body>
 </html>
 
 views.py
 
 from django.shortcuts import render
+def Churnrate(request):
+    l = float(request.POST.get('lost','0'))
+    i = float(request.POST.get('initial','0'))
+    Churnrate = (l/i) * 100 if request.method == 'POST' else 0
+    print("l=",l)
+    print("i=",i)
+    print("Churnrate=",Churnrate)
+    
+    return render(
+        request,
+        'mathapp/math.html',
+        {'i':i,'l':l,'Churnrate':Churnrate}
+        )
 
-def churn_rate(request):
-    i = 0
-    l = 0
-    churnrate = 0
 
-    if request.method == 'POST':
-        i = int(request.POST.get('initial', 0))
-        l = int(request.POST.get('lost', 0))
-
-        if i > 0:
-            churnrate = (l / i) * 100
-    print("i:", i)    
-    print("l:" ,l)    
-    print("churnrate:",churnrate)
-    return render(request, 'mathapp/math.html', {
-        'i': i,
-        'l': l,
-        'churnrate': churnrate
-    })
 
 urls.py
 
@@ -103,15 +89,18 @@ from django.contrib import admin
 from django.urls import path
 from mathapp import views
 
-urlpatterns = [ path('', views.churn_rate, name='churn_rate'), ]
-       
+urlpatterns=[
+    path('',views.Churnrate,
+    name='Churnrate'),
+    ]
+
 ```
 
 ## OUTPUT - SERVER SIDE:
-![alt text](image.png)
+
 
 ## OUTPUT - WEBPAGE:
-![alt text](<Screenshot (13).png>)
+
 
 ## RESULT:
 The the web page to calculate Churn Rate using server-side scripts is created successfully.
