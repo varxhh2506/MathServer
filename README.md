@@ -97,10 +97,10 @@ urlpatterns=[
 ```
 
 ## OUTPUT - SERVER SIDE:
-
+![alt text](image-2.png)
 
 ## OUTPUT - WEBPAGE:
-
+![alt text](image-1.png)
 
 ## RESULT:
 The the web page to calculate Churn Rate using server-side scripts is created successfully.
